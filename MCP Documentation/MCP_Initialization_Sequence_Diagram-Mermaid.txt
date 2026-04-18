@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant U as User
+    participant A as App
+    participant L as LLM
+    participant C as MCP Client
+    participant S as MCP Server
+
+    U->>A: Open app / start session
+    A->>L: Initialize LLM session
+    L->>C: Request MCP initialization
+    C->>S: Initialize connection
+    S-->>C: Return available tools (schema + metadata)
+    C-->>L: Register tools
+    L-->>A: Ready with tool capabilities

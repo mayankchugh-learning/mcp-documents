@@ -1,0 +1,18 @@
+flowchart LR
+    U[User / Client App] --> A[LLM Runtime]
+
+    A -->|MCP Requests| P[MCP Proxy Layer]
+
+    subgraph Security & Control Layer
+        P --> AUTH[Auth & Authorization]
+        P --> VAL[Input Validation]
+        P --> LOG[Logging & Monitoring]
+    end
+
+    P -->|Route Requests| D1[Docker MCP Server - Tool A]
+    P -->|Route Requests| D2[Docker MCP Server - Tool B]
+
+    subgraph Container Layer
+        D1 --> T1[(Tool Backend: DB/API)]
+        D2 --> T2[(Tool Backend: Files/Services)]
+    end

@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant U as User
+    participant A as App
+    participant L as LLM
+    participant C as MCP Client
+    participant S as MCP Server
+    participant T as Tool Backend
+
+    U->>A: "Get customer data"
+    A->>L: Forward query
+
+    L->>L: Decide tool is needed
+    L->>C: Call tool (structured request)
+
+    C->>S: Forward tool invocation
+    S->>T: Execute (DB/API/etc.)
+
+    T-->>S: Return result
+    S-->>C: Tool response
+    C-->>L: Structured result
+
+    L->>L: Compose final answer
+    L-->>A: Response
+    A-->>U: Display output

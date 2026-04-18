@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant L as LLM
+    participant C as MCP Client
+    participant S1 as MCP Server (DB)
+    participant S2 as MCP Server (API)
+
+    L->>C: Call Tool 1 (DB query)
+    C->>S1: Execute
+    S1-->>C: Result 1
+    C-->>L: Result 1
+
+    L->>C: Call Tool 2 (API enrichment)
+    C->>S2: Execute
+    S2-->>C: Result 2
+    C-->>L: Result 2
+
+    L->>L: Aggregate + reason

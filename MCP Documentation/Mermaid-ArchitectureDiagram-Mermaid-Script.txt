@@ -1,0 +1,23 @@
+flowchart LR
+    U[User] -->|Query/Input| A[Client App]
+
+    subgraph Client Side
+        A --> LLM[LLM Runtime]
+    end
+
+    subgraph MCP Layer
+        LLM -->|Initialize / Discover| MCP[MCP Client]
+        MCP -->|Tool Discovery| S1[MCP Server: DB Tools]
+        MCP -->|Tool Discovery| S2[MCP Server: APIs]
+        MCP -->|Tool Discovery| S3[MCP Server: File System]
+    end
+
+    subgraph Tool Backends
+        S1 --> DB[(Database)]
+        S2 --> EXT[External APIs]
+        S3 --> FS[(File Storage)]
+    end
+
+    MCP -->|Tool Results| LLM
+    LLM -->|Response| A
+    A -->|Output| U
